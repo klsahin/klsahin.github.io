@@ -381,6 +381,25 @@ footer { padding: 64px 0 56px; border-top: 1px solid var(--rule); }
         <dt>CI</dt>
         <dd>State-machine diagrams generated in CI, so the architecture docs can't fall out of sync with the code.</dd>
       </dl>
+      <!--
+        Draft Locus additions (fall 2026), not yet published:
+
+        Resume bullets:
+        * Ported core pick-pipeline features from the legacy pick stack to the new ROS 2 behavior-tree stack: per-attempt pick telemetry, metrics, item-size validation and launch infrastructure. Parity tests check that results match the legacy stack field for field.
+        * Built ROS 2 action servers for named-pose and Cartesian arm motion (collision-free and straight-line paths). These let calibration tooling drive the 6-DoF arm without modification. Includes busy-flag sharing with the pick action, cancel handling, unit tests and launch tests in simulation.
+        * Fixed pick-success metrics that counted a failed grasp followed by a successful retry as one failed pick and one successful pick. Picks are now counted once per request and grasp attempts are tracked separately, so the reported success rate is accurate.
+        * Consolidated each robot's own deployment launch files into a single bringup package, with a parameter to switch between motion orchestrators. Validated on HIL benches.
+        * (optional) Built a pick-retry framework with arm retract, so failed grasps recover automatically.
+        * (optional, shorter) Ported pick telemetry, metrics, and arm-motion action servers (named and Cartesian pose) to Locus's new ROS 2 pick stack.
+
+        "Also at Locus" ledger entries:
+        <dt>Pick stack</dt>
+        <dd>Moving the robot's pick pipeline onto a new architecture: telemetry, metrics, and arm-motion services that calibration tools now use.</dd>
+        <dt>Metrics</dt>
+        <dd>Fixed pick-success stats that counted retries as separate picks.</dd>
+        <dt>Calibration</dt>
+        <dd>Extended the calibration checks to run on test benches too. (Publish once merged.)</dd>
+      -->
     </article>
 
     <!-- 02 SPAR -->
